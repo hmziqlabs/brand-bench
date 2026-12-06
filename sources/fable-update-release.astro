@@ -1,0 +1,183 @@
+---
+import { ArrowDown } from "@lucide/astro";
+import type { PricingFaqData, PricingTier, TerminalLineData } from "@hmziq/brand-core/data";
+import Checks from "#brand/blocks/content/checks.astro";
+import ProductHero from "#brand/blocks/sections/product-hero.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import Section from "#brand/blocks/site/section.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import type { CodeFile } from "#brand/components/code-tokenize.ts";
+import DataTable from "#brand/components/data-table.astro";
+import MaterialWash from "#brand/components/material-wash.astro";
+import Segmented from "#brand/components/segmented.astro";
+import Tag from "#brand/components/tag.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import Site from "../layouts/Site.astro";
+
+const upgrade = "bun add spool@2";
+
+const session: TerminalLineData[] = [
+  ["cmd", "bunx spool failed"],
+  ["step", "send-receipt", "3 held"],
+  ["step", "sync-catalog", "1 held"],
+  ["step", "resize-image", "2 held"],
+  ["cmd", "bunx spool replay --all"],
+  ["ok", "Replayed 6 jobs. None lost."],
+];
+
+const versions = ["Feature", "Spool 1.x", "Spool 2.0"];
+const changes = [
+  ["Failed jobs", "Dropped after the last attempt", "Held until you replay or discard them"],
+  ["Retries", "Three attempts, one fixed delay", "A policy per job, with backoff"],
+  ["Schedules", "Cron, in UTC only", "Cron in any time zone, and one-off delays"],
+  ["Concurrency", "One limit shared by every queue", "A limit per queue"],
+  ["Payloads", "Untyped JSON", "Typed, and checked when you enqueue"],
+  ["Local runs", "Needs Redis running", "One command, with nothing else to start"],
+  ["Run history", "The last 100 log lines", "Every attempt of every run, on a timeline"],
+];
+const promises = ["No breaking changes", "Jobs written for 1.x run as they are", "Queued jobs stay queued"];
+
+const mode = 0;
+const billing = [
+  { value: "0", label: "Monthly" },
+  { value: "1", label: "Yearly, 2 months free" },
+];
+
+const tiers: PricingTier[] = [
+  {
+    name: "Hobby",
+    tab: "Hobby",
+    for: "For a side project, or for trying 2.0 on one app.",
+    art: "queue",
+    amount: ["$0", "$0"],
+    unit: ["free", "free"],
+    short: ["free", "free"],
+    note: ["no card needed", "no card needed"],
+    cta: "Start free",
+    act: "Start",
+    items: ["Every 2.0 feature", "10,000 runs a month", "One queue", "Run history for 7 days"],
+  },
+  {
+    name: "Team",
+    tab: "Team",
+    for: "For a product with paying users, where a lost job becomes a support ticket.",
+    art: "lanes",
+    amount: ["$24", "$20"],
+    unit: ["per month", "per month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly"],
+    cta: "Choose Team",
+    act: "Choose",
+    pick: true,
+    badge: "Most picked",
+    items: ["Everything in Hobby", "2 million runs a month", "Unlimited queues", "Run history for 30 days", "Email support"],
+  },
+  {
+    name: "Scale",
+    tab: "Scale",
+    for: "For many services that share one set of queues.",
+    art: "pipeline",
+    amount: ["$120", "$100"],
+    unit: ["per month", "per month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly"],
+    cta: "Choose Scale",
+    act: "Choose",
+    items: ["Everything in Team", "20 million runs a month", "Run history for 90 days", "Single sign-on", "Priority support"],
+  },
+];
+
+const jobFile = `import { defineJob, queue } from "spool";
+import { renderReceipt, sendMail } from "./mail";
+
+type Receipt = { orderId: string; email: string };
+
+export const receipts = queue("receipts", { concurrency: 5 });
+
+export const sendReceipt = defineJob<Receipt>({
+  queue: receipts,
+  retry: { attempts: 5, backoff: "exponential" },
+  onExhausted: "hold",
+  async run({ orderId, email }) {
+    const receipt = await renderReceipt(orderId);
+    await sendMail(email, receipt);
+  },
+});`;
+
+const callFile = `import { sendReceipt } from "./job";
+
+export async function completeOrder(order: { id: string; email: string }) {
+  await sendReceipt.enqueue({ orderId: order.id, email: order.email }, { delay: "2m" });
+}`;
+
+const snippets: CodeFile[] = [
+  { label: "job.ts", lang: "typescript", code: jobFile },
+  { label: "checkout.ts", lang: "typescript", code: callFile },
+  { label: "terminal", lang: "bash", code: `${upgrade}\nbunx spool dev` },
+];
+
+const faq: PricingFaqData = {
+  title: "Questions about 2.0.",
+  lede: "Upgrading, billing, and what happens to the jobs already in your queues.",
+  items: [
+    { q: "Do I have to change my 1.x jobs?", a: "No. A job written for 1.x runs as it is. Payload types, retry policies and per-queue limits are opt-in, one job at a time." },
+    { q: "What happens to jobs that are queued when I upgrade?", a: "They stay queued and run under 2.0. The upgrade doesn't drain or reset a queue." },
+    { q: "How long is a failed job held?", a: "For as long as your plan keeps run history: 7, 30 or 90 days. You can replay or discard it at any point before then." },
+    { q: "What counts as a run?", a: "One attempt at one job. A job that succeeds on its third attempt is three runs." },
+    { q: "Does 2.0 cost more than 1.x?", a: "No. The plans and their prices are the same, and every plan gets every 2.0 feature." },
+    { q: "Is Spool a real product?", a: "No. I made it up for this page, to show a product update built from the pieces in the kit. The plans and prices are examples." },
+  ],
+};
+---
+
+<Site title="Spool 2.0: an example product update" description="A made-up product update built from the brand kit: a hero, a comparison of two versions, pricing, a code example and an FAQ.">
+  <article class="flex flex-col gap-24 pb-24 md:gap-32 md:pb-32">
+    <ProductHero title="No more lost jobs." accent="lost jobs." lede="Spool 2.0 holds every failed job until you replay it, retries on the schedule you set, and runs on your laptop without Redis." install={upgrade} installLabel="Upgrade from 1.x">
+      <Tag slot="eyebrow" tone="yellow">Example product update</Tag>
+      <Fragment slot="actions">
+        <ButtonLink href="#changes" size="lg">See what changed<ArrowDown data-icon="inline-end" /></ButtonLink>
+        <ButtonLink href="#pricing" size="lg" variant="outline">See pricing</ButtonLink>
+      </Fragment>
+      <MaterialWash slot="stage" preset="copper-sweep" />
+      <TerminalWindow slot="visual" title="spool replay">
+        <TerminalBody>
+          {session.map((line) => <TerminalLine line={line} />)}
+        </TerminalBody>
+      </TerminalWindow>
+    </ProductHero>
+
+    <Section id="changes" kicker="What changed" title="1.x and 2.0, side by side." accent="side by side." lede="Released on 6 December 2026. Seven things work differently, and none of them need a rewrite." class="scroll-mt-24">
+      <DataTable columns={versions} rows={changes} class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:px-3 max-sm:[&_th]:px-3" />
+      <Checks items={promises} />
+    </Section>
+
+    <Section
+      id="pricing"
+      data-pricing-root
+      data-mode={mode}
+      kicker="Pricing"
+      title="2.0 costs what 1.x did."
+      accent="what 1.x did."
+      lede="Every plan gets all of 2.0. You pay for runs, and for how long run history is kept."
+      class="scroll-mt-24"
+    >
+      <Segmented slot="aside" label="Billing" class="bg-background" value={String(mode)} options={billing} data-pricing-mode />
+      <div class="grid gap-6 lg:grid-cols-3">
+        {tiers.map((tier) => <PricingCard {tier} {mode} href="#code" />)}
+      </div>
+      <p class="text-sm text-muted-foreground"><Tag tone="yellow" class="mr-2 align-middle">Example</Tag>Spool is made up. The prices are in USD and only show how the plans read.</p>
+    </Section>
+
+    <Section id="code" kicker="Code" title="One job, in one file." accent="in one file." lede="The payload type, the retry policy and what happens after the last attempt sit next to the code that runs." band="gray" class="scroll-mt-16">
+      <CodeBlock files={snippets} />
+    </Section>
+
+    <Section id="faq" class="scroll-mt-24 [--pricing-top:4rem]">
+      <FaqSection {faq} />
+    </Section>
+  </article>
+</Site>

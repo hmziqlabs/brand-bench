@@ -1,0 +1,128 @@
+---
+import type { PricingFaqData, PricingTier } from "@hmziq/brand-core/data";
+import type { ChangeRelease } from "@hmziq/brand-core/changelog";
+import ProductHero from "#brand/blocks/sections/product-hero.astro";
+import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import Section from "#brand/blocks/site/section.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import DataTable from "#brand/components/data-table.astro";
+import ProductWindow from "#brand/components/product-window.astro";
+import Tag from "#brand/components/tag.astro";
+import Site from "../layouts/Site.astro";
+
+const release: ChangeRelease = {
+  v: "2.0.0",
+  date: "2026-12-06",
+  groups: [
+    ["Added", ["Preview drafts at a private link before publishing.", "Route updates to stable or beta channels."]],
+    ["Changed", ["Group notes by change type on the public changelog."]],
+  ],
+};
+
+const changes = [
+  ["Draft review", "Share a copy of the draft", "Share a private preview link"],
+  ["Release channels", "One public feed", "Separate stable and beta feeds"],
+  ["Public notes", "One list of changes", "Changes grouped by type"],
+  ["Approval", "Record sign-off in chat", "Require approval before publishing on Team"],
+];
+
+const plans: { tier: PricingTier; href: string }[] = [
+  {
+    href: "#example",
+    tier: {
+      name: "Solo",
+      tab: "Solo",
+      for: "For one person publishing updates for one product.",
+      art: "window",
+      amount: ["$0"],
+      unit: ["per month"],
+      short: ["free"],
+      note: ["one publisher"],
+      cta: "See the changelog example",
+      act: "See example",
+      items: ["One public changelog", "Private draft previews", "Stable and beta feeds"],
+    },
+  },
+  {
+    href: "#faq",
+    tier: {
+      name: "Team",
+      tab: "Team",
+      for: "For teams that review releases together.",
+      art: "lanes",
+      amount: ["$19"],
+      unit: ["per month"],
+      short: ["monthly"],
+      note: ["per workspace"],
+      cta: "Read the Team plan FAQ",
+      act: "Read FAQ",
+      pick: true,
+      items: ["Everything in Solo", "Up to five publishers", "Required release approval"],
+    },
+  },
+];
+
+const frontmatter = "---";
+const example = `${frontmatter}
+import ReleaseNotes from "@hmziq/brand-astro/blocks/content/release-notes.astro";
+import type { ChangeRelease } from "@hmziq/brand-core/changelog";
+
+const release: ChangeRelease = {
+  v: "2.0.0",
+  date: "2026-12-06",
+  groups: [
+    ["Added", ["Preview drafts at a private link before publishing."]],
+    ["Changed", ["Group notes by change type on the public changelog."]],
+  ],
+};
+${frontmatter}
+
+<ReleaseNotes {release} variant="grouped" />`;
+
+const faq: PricingFaqData = {
+  title: "Release Desk FAQ",
+  items: [
+    { q: "What does Team pricing cover?", a: "The example Team plan covers one workspace with up to five publishers. It includes everything in Solo and lets you require approval before a release goes live." },
+    { q: "Do existing changelog links still work?", a: "Yes. Existing URLs stay the same. Older releases appear in the stable feed by default." },
+    { q: "Who can open a draft preview?", a: "Anyone with the preview link can open the draft. It stays out of the public feeds until you publish." },
+    { q: "Can I use the code without a Release Desk account?", a: "Yes. The example renders a local release record using the Brand Astro kit. It needs no API or account." },
+  ],
+};
+---
+
+<Site title="Release Desk 2.0 | Update brief" description="See how Release Desk 2.0 changes draft review, release channels, and changelog publishing." closing={false}>
+  <article class="flex flex-col gap-16 pb-16 md:gap-24 md:pb-24">
+    <ProductHero title="Release Desk 2.0" accent="2.0" lede="Preview release notes before they go live, then publish to a stable or beta feed." class="-mb-8 md:-mb-16">
+      <Tag slot="eyebrow">Example product update</Tag>
+      <Fragment slot="actions">
+        <ButtonLink href="#changes" size="lg">See what changed</ButtonLink>
+        <ButtonLink href="#pricing" size="lg" variant="outline">View pricing</ButtonLink>
+      </Fragment>
+      <ProductWindow slot="visual" title="Changelog preview" preset="copper-sweep" panel>
+        <p class="text-xl font-medium">Version {release.v}</p>
+        <ReleaseNotes {release} variant="grouped" />
+      </ProductWindow>
+    </ProductHero>
+
+    <Section id="changes" title="What changed in 2.0" class="scroll-mt-24" rule>
+      <DataTable columns={["Feature", "Before", "In 2.0"]} rows={changes} class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:px-2 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:px-2" />
+    </Section>
+
+    <Section id="pricing" title="Pricing" lede="Illustrative plans and monthly prices in USD." class="scroll-mt-24" rule>
+      <div class="grid gap-6 md:grid-cols-2">
+        {plans.map(({ tier, href }) => <PricingCard {tier} {href} />)}
+      </div>
+    </Section>
+
+    <Section id="example" title="Render release notes in Astro" lede="Pass a release record to the component used in the preview above." class="scroll-mt-24" band="gray">
+      <CodeBlock code={example} lang="typescript" label="changelog.astro" />
+    </Section>
+
+    <Section id="faq" class="scroll-mt-24">
+      <FaqSection {faq} kicker="" />
+    </Section>
+  </article>
+</Site>

@@ -1,0 +1,175 @@
+---
+import type { CodeFile } from "#brand/components/code-tokenize.ts";
+import type { PricingCompareData, PricingFaqData, PricingTier } from "@hmziq/brand-core/data";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import Container from "#brand/blocks/site/container.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import Hero from "#brand/blocks/site/hero.astro";
+import HeroNote from "#brand/blocks/site/hero-note.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import PricingCompare from "#brand/blocks/site/pricing-compare.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import HorizonRings from "#brand/components/horizon-rings.astro";
+import Site from "../layouts/Site.astro";
+
+const tiers: PricingTier[] = [
+  {
+    name: "Solo",
+    tab: "Solo",
+    for: "For one person and one site.",
+    art: "window",
+    amount: ["$0"],
+    unit: ["free"],
+    short: ["free"],
+    note: ["forever"],
+    cta: "Start free",
+    act: "Start",
+    items: ["One site", "Core components", "Light and dark themes"],
+  },
+  {
+    name: "Team",
+    tab: "Team",
+    for: "For a team that ships pages every week.",
+    art: "surfaces",
+    amount: ["$15"],
+    unit: ["per seat"],
+    short: ["per seat"],
+    note: ["billed monthly"],
+    cta: "Try Team",
+    act: "Try",
+    pick: true,
+    badge: "New in this update",
+    items: ["Unlimited sites", "Every component", "Shared presets", "Email support"],
+  },
+  {
+    name: "Org",
+    tab: "Org",
+    for: "For several brands that share one kit.",
+    art: "lanes",
+    amount: ["$45"],
+    unit: ["per seat"],
+    short: ["per seat"],
+    note: ["billed monthly"],
+    cta: "Talk to us",
+    act: "Talk",
+    items: ["Everything in Team", "Brand kits per product", "Audit log", "Priority support"],
+  },
+];
+
+const compare: PricingCompareData = {
+  title: "What each plan gets.",
+  accent: "each plan",
+  lede: "New rows from this update are listed first in each group.",
+  corner: "Feature",
+  groups: [
+    {
+      name: "New in this update",
+      rows: [
+        ["Shared presets", false, true, true],
+        ["Page sections in both kits", true, true, true],
+        ["Brand kits per product", false, false, true],
+      ],
+    },
+    {
+      name: "Components",
+      rows: [
+        ["Core components", true, true, true],
+        ["Full component set", false, true, true],
+        ["Light and dark themes", true, true, true],
+      ],
+    },
+    {
+      name: "Support",
+      rows: [
+        ["Sites", "1", "Unlimited", "Unlimited"],
+        ["Audit log", false, false, true],
+        ["Support", "Community", "Email", "Priority"],
+      ],
+    },
+  ],
+  foot: "Example plans for this showcase page.",
+};
+
+const snippets: CodeFile[] = [
+  {
+    label: "whats-new.astro",
+    lang: "typescript",
+    code: `import { Hero, HeroNote, PricingCompare } from "@hmziq/brand-astro";
+import { compare, tiers } from "./plans";
+
+<Hero title="What's new in the kit." accent="What's new" lede="Shared presets and the same sections in both kits.">
+  <Fragment slot="note">
+    <HeroNote>Astro and Svelte</HeroNote>
+  </Fragment>
+</Hero>
+
+<PricingCompare tiers={tiers} compare={compare} />`,
+  },
+  {
+    label: "terminal",
+    lang: "bash",
+    code: `bun add @hmziq/brand-astro@latest
+bun run dev`,
+  },
+];
+
+const faq: PricingFaqData = {
+  title: "Before you upgrade.",
+  lede: "Short answers to what people ask first.",
+  items: [
+    { q: "Will my pages break?", a: "No. Existing pages keep working. The update adds pieces and leaves the old ones in place." },
+    { q: "What are shared presets?", a: "Saved sets of section settings that a whole team can reuse across sites." },
+    { q: "Is the Svelte kit updated too?", a: "Yes. Every new section ships in both kits with the same props." },
+    { q: "Are these the real prices?", a: "No. The plans here are examples for this showcase page." },
+  ],
+};
+---
+
+<Site title="What's new — brand by hmziq" description="What's new in the kit: shared presets, a feature comparison by plan, example pricing, a code sample and answers to common questions.">
+  <article class="flex flex-col gap-24 pb-24 md:gap-32 md:pb-32">
+    <section class="pt-12 md:pt-16">
+      <Hero title="What's new in the kit." accent="What's new" lede="Shared presets, the same page sections in Astro and Svelte, and a plan for teams.">
+        <Fragment slot="note">
+          <HeroNote>Astro and Svelte kits</HeroNote>
+          <HeroNote>No breaking changes</HeroNote>
+        </Fragment>
+        <Fragment slot="actions">
+          <ButtonLink href="#compare" size="lg">Compare features</ButtonLink>
+          <ButtonLink href="#code" size="lg" variant="outline">See the code</ButtonLink>
+        </Fragment>
+        <Fragment slot="aside">
+          <HorizonRings seed="update-whats-new" label="A sun rising over the horizon, with rings of light around it" class="rounded-card ring-1 ring-foreground/10" />
+        </Fragment>
+      </Hero>
+    </section>
+
+    <section id="compare" class="scroll-mt-24">
+      <Container size="wide">
+        <PricingCompare tiers={tiers} compare={compare} href="#pricing" />
+      </Container>
+    </section>
+
+    <section id="pricing" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead kicker="Pricing" title="Pick a plan." lede="Every plan gets the update. Team adds shared presets." />
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          {tiers.map((tier) => <PricingCard tier={tier} href="#faq" />)}
+        </div>
+      </Container>
+    </section>
+
+    <section id="code" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead kicker="Code" title="Upgrade in two lines." lede="Install the latest kit, then compose the new sections." />
+        <CodeBlock class="mt-12" files={snippets} />
+      </Container>
+    </section>
+
+    <section id="faq" class="scroll-mt-24">
+      <Container size="wide">
+        <FaqSection kicker="FAQ" faq={faq} />
+      </Container>
+    </section>
+  </article>
+</Site>

@@ -1,0 +1,175 @@
+---
+import type { CodeFile } from "#brand/components/code-tokenize.ts";
+import type { PricingFaqData, PricingTier } from "@hmziq/brand-core/data";
+import Bullets from "#brand/blocks/site/bullets.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import Container from "#brand/blocks/site/container.astro";
+import Hero from "#brand/blocks/site/hero.astro";
+import HeroNote from "#brand/blocks/site/hero-note.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import SummaryBox from "#brand/blocks/site/summary-box.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import DataTable from "#brand/components/data-table.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import Rings from "#brand/components/rings.astro";
+import Site from "../layouts/Site.astro";
+
+const highlights = [
+  "One set of tokens for the Astro and Svelte kits.",
+  "New pieces ship with dark and light variants.",
+  "Release notes start with a summary, then the details.",
+];
+
+const comparison = {
+  columns: ["Area", "Before", "Now"],
+  rows: [
+    ["Theme tokens", "Split across kits", "One shared set"],
+    ["New pieces", "Added by hand", "Composed from the kit"],
+    ["Dark mode", "Separate overrides", "Native in both themes"],
+    ["Release notes", "Details only", "Summary, then details"],
+    ["Docs examples", "Copied from source", "Pasted from the page"],
+  ],
+};
+
+const tiers: PricingTier[] = [
+  {
+    name: "Starter",
+    tab: "Starter",
+    for: "For one site, and a first look at the update.",
+    art: "window",
+    amount: ["$0"],
+    unit: ["free"],
+    short: ["free"],
+    note: ["one site"],
+    cta: "Start with the kit",
+    act: "Start",
+    items: ["One site", "Core components", "Community support"],
+  },
+  {
+    name: "Studio",
+    tab: "Studio",
+    for: "For a small team that ships every week.",
+    art: "surfaces",
+    amount: ["$12"],
+    unit: ["per seat"],
+    short: ["per seat"],
+    note: ["billed monthly"],
+    cta: "Get Studio",
+    act: "Get",
+    pick: true,
+    badge: "Most picked",
+    items: ["Unlimited sites", "Every component", "Dark and light variants", "Email support"],
+  },
+  {
+    name: "Scale",
+    tab: "Scale",
+    for: "For several brands under one roof.",
+    art: "lanes",
+    amount: ["$40"],
+    unit: ["per seat"],
+    short: ["per seat"],
+    note: ["billed monthly"],
+    cta: "Talk to us",
+    act: "Talk",
+    items: ["Everything in Studio", "Shared brand kits", "Audit log", "Priority support"],
+  },
+];
+
+const snippets: CodeFile[] = [
+  {
+    label: "page.astro",
+    lang: "typescript",
+    code: `import { ButtonLink, Hero, HeroNote, SectionHead } from "@hmziq/brand-astro";
+import { highlights } from "./update-data";
+
+<Hero title="A smaller kit. A clearer update." accent="A clearer update" lede="One summary, before the details.">
+  <Fragment slot="note">
+    <HeroNote>Astro and Svelte kits</HeroNote>
+    <HeroNote>No new color tokens</HeroNote>
+  </Fragment>
+  <Fragment slot="actions">
+    <ButtonLink href="#compare">See what changed</ButtonLink>
+  </Fragment>
+</Hero>
+
+<SectionHead kicker="Summary" title="What moved." />`,
+  },
+  {
+    label: "terminal",
+    lang: "bash",
+    code: `bun add @hmziq/brand-astro
+bun run dev`,
+  },
+];
+
+const faq: PricingFaqData = {
+  title: "Questions, answered.",
+  lede: "The four things people ask after an update like this.",
+  items: [
+    { q: "Do my tokens change?", a: "No. The same tokens drive the same look. This update changes the pieces that sit on top of them." },
+    { q: "Do I have to move every page?", a: "No. Older pages keep working. Paste the new example into one page, then decide." },
+    { q: "Does this work in Svelte?", a: "Yes. The Svelte kit has the same pieces. Only the syntax changes." },
+    { q: "Are these the real prices?", a: "No. The plans here are examples for the showcase. Use your own license for prices and limits." },
+  ],
+};
+---
+
+<Site title="Update summary — brand by hmziq" description="One page summary of the kit update: what moved, a before-and-after comparison, example plans, a code sample and answers to common questions.">
+  <article class="flex flex-col gap-24 pb-24 md:gap-32 md:pb-32">
+    <section class="pt-12 md:pt-16">
+      <Hero title="A smaller kit. A clearer update." accent="A clearer update" lede="One set of tokens, the same pieces in both kits, and a short summary before the release details.">
+        <Fragment slot="note">
+          <HeroNote>Astro and Svelte kits</HeroNote>
+          <HeroNote>No new color tokens</HeroNote>
+        </Fragment>
+        <Fragment slot="actions">
+          <ButtonLink href="#compare" size="lg">See what changed</ButtonLink>
+          <ButtonLink href="#pricing" size="lg" variant="outline">Read pricing</ButtonLink>
+        </Fragment>
+        <Fragment slot="aside">
+          <Rings seed="update-summary" label="Concentric rings, one of them orange, standing for the layers of the kit" class="rounded-card ring-1 ring-foreground/10" />
+        </Fragment>
+      </Hero>
+    </section>
+
+    <section id="summary" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead kicker="Summary" title="What moved." lede="Three changes, before the long version." />
+        <SummaryBox class="mt-12" label="The short version">
+          <Bullets items={highlights} />
+        </SummaryBox>
+      </Container>
+    </section>
+
+    <section id="compare" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead kicker="Compare" title="Before and now." lede="The parts of the kit this update touches." />
+        <DataTable class="mt-12" columns={comparison.columns} rows={comparison.rows} />
+        <p class="mt-6 text-sm text-muted-foreground">Every row is a change to the kit, not a new product.</p>
+      </Container>
+    </section>
+
+    <section id="pricing" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead kicker="Pricing" title="Pick a plan." lede="Example plans for the updated kit. The comparison above applies to all of them." />
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          {tiers.map((tier) => <PricingCard tier={tier} href="#faq" />)}
+        </div>
+      </Container>
+    </section>
+
+    <section id="code" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead kicker="Code" title="Paste it in." lede="The imports are the same as the rest of the kit. Here is a page built from the update." />
+        <CodeBlock class="mt-12" files={snippets} />
+      </Container>
+    </section>
+
+    <section id="faq" class="scroll-mt-24">
+      <Container size="wide">
+        <FaqSection kicker="FAQ" faq={faq} />
+      </Container>
+    </section>
+  </article>
+</Site>

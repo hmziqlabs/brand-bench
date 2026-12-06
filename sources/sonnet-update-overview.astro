@@ -1,0 +1,151 @@
+---
+import Container from "#brand/blocks/site/container.astro";
+import Hero from "#brand/blocks/site/hero.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import PricingCompare from "#brand/blocks/site/pricing-compare.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import type { PricingCompareData, PricingFaqData, PricingTier } from "@hmziq/brand-core/data";
+import Site from "../layouts/Site.astro";
+
+const tiers: PricingTier[] = [
+  {
+    name: "Starter",
+    tab: "Starter",
+    for: "For trying the update on a single site.",
+    art: "window",
+    amount: ["$0"],
+    unit: ["free"],
+    short: ["free"],
+    note: ["one site"],
+    cta: "Start free",
+    act: "Start",
+    items: ["One site", "Core components", "Community support"],
+  },
+  {
+    name: "Studio",
+    tab: "Studio",
+    for: "For a small team shipping every week.",
+    art: "surfaces",
+    amount: ["$12"],
+    unit: ["per seat"],
+    short: ["per seat"],
+    note: ["billed monthly"],
+    cta: "Get Studio",
+    act: "Get",
+    pick: true,
+    badge: "Most picked",
+    items: ["Unlimited sites", "Every component", "Release notes and changelogs", "Email support"],
+  },
+  {
+    name: "Scale",
+    tab: "Scale",
+    for: "For many brands under one roof.",
+    art: "lanes",
+    amount: ["$40"],
+    unit: ["per seat"],
+    short: ["per seat"],
+    note: ["billed monthly"],
+    cta: "Talk to us",
+    act: "Talk",
+    items: ["Everything in Studio", "Shared brand kits", "Audit log", "Priority support"],
+  },
+];
+
+const compare: PricingCompareData = {
+  title: "What changed, plan by plan.",
+  accent: "plan by plan",
+  lede: "The update touches every plan. Here is where each one lands.",
+  corner: "Feature",
+  groups: [
+    {
+      name: "Build",
+      rows: [
+        ["Sites", "1", "Unlimited", "Unlimited"],
+        ["Component library", "Core", "Full", "Full"],
+        ["Theme tokens", true, true, true],
+      ],
+    },
+    {
+      name: "Ship",
+      rows: [
+        ["Release notes", false, true, true],
+        ["Shared brand kits", false, false, true],
+        ["Audit log", false, false, true],
+      ],
+    },
+    {
+      name: "Support",
+      rows: [
+        ["Community forum", true, true, true],
+        ["Email support", false, true, true],
+        ["Priority support", false, false, true],
+      ],
+    },
+  ],
+  foot: "Plans and limits are illustrative.",
+};
+
+const faq: PricingFaqData = {
+  title: "Questions about the update.",
+  lede: "Short answers.",
+  items: [
+    { q: "Do I have to migrate?", a: "No. Existing pages keep working. Move over one page at a time." },
+    { q: "Does the update change my tokens?", a: "No. The same tokens drive the same look. Only the components around them are new." },
+    { q: "Can I switch plans later?", a: "Yes. Change plans at any time and the next invoice follows." },
+    { q: "Where do I report a problem?", a: "Open an issue in the repository, with the page and the steps to reproduce it." },
+  ],
+};
+
+const code = `import { Hero, PricingCard } from "@hmziq/brand-astro";
+
+const tier = {
+  name: "Studio",
+  amount: ["$12"],
+  cta: "Get Studio",
+};
+`;
+---
+
+<Site title="Update overview" description="What is new in this update: the headline changes, a plan-by-plan comparison, pricing, a code example and answers to common questions.">
+  <article class="flex flex-col gap-24 pb-24 md:gap-32 md:pb-32">
+    <section class="pt-12 md:pt-16">
+      <Hero title="The update, in one page." accent="in one page" lede="New components, a tighter token set and clearer release notes. See what changed and what it costs.">
+        <Fragment slot="actions">
+          <ButtonLink href="#pricing" size="lg">See pricing</ButtonLink>
+          <ButtonLink href="#code" size="lg" variant="outline">See the code</ButtonLink>
+        </Fragment>
+      </Hero>
+    </section>
+
+    <section id="compare" class="scroll-mt-24">
+      <Container size="wide">
+        <PricingCompare tiers={tiers} compare={compare} href="#pricing" />
+      </Container>
+    </section>
+
+    <section id="pricing" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead title="Pricing." lede="Three plans. Pick the one that fits today." />
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          {tiers.map((tier) => <PricingCard tier={tier} href="#pricing" />)}
+        </div>
+      </Container>
+    </section>
+
+    <section id="code" class="scroll-mt-24">
+      <Container size="wide">
+        <SectionHead title="Use it in a page." lede="Import the pieces and compose them. No new markup." />
+        <CodeBlock class="mt-12" code={code} lang="typescript" label="page.astro" langChip />
+      </Container>
+    </section>
+
+    <section id="faq" class="scroll-mt-24">
+      <Container size="wide">
+        <FaqSection faq={faq} />
+      </Container>
+    </section>
+  </article>
+</Site>

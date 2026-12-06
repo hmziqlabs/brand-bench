@@ -1,0 +1,326 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import type { ChangeRelease } from "@hmziq/brand-core/changelog";
+import type { PricingFaqData, PricingTier } from "@hmziq/brand-core/data";
+import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import Hero from "#brand/blocks/site/hero.astro";
+import HeroNote from "#brand/blocks/site/hero-note.astro";
+import OutlineCard from "#brand/blocks/site/outline-card.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import Section from "#brand/blocks/site/section.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import type { CodeFile } from "#brand/components/code-tokenize.ts";
+import ProductWindow from "#brand/components/product-window.astro";
+import Segmented from "#brand/components/segmented.astro";
+import Site from "../layouts/Site.astro";
+
+const mode = 0;
+const billing = [
+  { value: "0", label: "Monthly" },
+  { value: "1", label: "Yearly" },
+];
+
+const release: ChangeRelease = {
+  v: "2.4.0",
+  date: "2026-12-06",
+  groups: [
+    [
+      "Added",
+      [
+        "Typed release records with grouped change tags.",
+        "Shareable draft previews before publishing to a channel.",
+      ],
+    ],
+    [
+      "Changed",
+      [
+        "Unified billing toggles across pricing cards and comparison tables.",
+      ],
+    ],
+    [
+      "Fixed",
+      [
+        "Code block copy buttons now track the active file tab.",
+      ],
+    ],
+  ],
+};
+
+const comparisons = [
+  {
+    code: "01",
+    feature: "Release notes",
+    before: "Hand-edited markdown lists with inconsistent headings",
+    after: "Typed ChangeRelease records with grouped KindTag badges",
+    summary: "Every entry is validated at build time and renders with consistent grouping.",
+  },
+  {
+    code: "02",
+    feature: "Draft previews",
+    before: "Screenshots and copied snippets shared in chat",
+    after: "Private preview links rendered directly inside ProductWindow",
+    summary: "Reviewers inspect the exact layout before the release goes public.",
+  },
+  {
+    code: "03",
+    feature: "Channel routing",
+    before: "Single feed mixing beta experiments with stable notes",
+    after: "Dedicated stable and beta streams per release entry",
+    summary: "Keep early testers informed without cluttering the main changelog.",
+  },
+  {
+    code: "04",
+    feature: "Code snippets",
+    before: "Static blocks without file switching or copy sync",
+    after: "Multi-tab CodeBlock synced with the active language panel",
+    summary: "Show Astro, Svelte, and CLI steps together in one compact frame.",
+  },
+  {
+    code: "05",
+    feature: "Plan billing",
+    before: "Duplicate cards for monthly and annual pricing",
+    after: "Single PricingCard set wired to a live Segmented toggle",
+    summary: "Switch billing cadence in place without reloading or duplicating data.",
+  },
+  {
+    code: "06",
+    feature: "FAQ layout",
+    before: "Long unindexed text blocks below the fold",
+    after: "Sticky SectionHead paired with accessible Question accordions",
+    summary: "Answers stay scannable on desktop and collapse cleanly on mobile.",
+  },
+];
+
+const tiers: PricingTier[] = [
+  {
+    name: "Solo",
+    tab: "Solo",
+    for: "For an individual shipping a single product changelog.",
+    art: "window",
+    amount: ["$0", "$0"],
+    unit: ["free", "free"],
+    short: ["free", "free"],
+    note: ["forever", "forever"],
+    cta: "Start free",
+    act: "Start",
+    items: [
+      "One public changelog",
+      "Typed release notes",
+      "Astro and Svelte components",
+    ],
+  },
+  {
+    name: "Team",
+    tab: "Team",
+    for: "For product teams coordinating drafts and reviews together.",
+    art: "surfaces",
+    amount: ["$18", "$14"],
+    unit: ["per seat / month", "per seat / month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly · save 22%"],
+    cta: "Choose Team",
+    act: "Choose",
+    pick: true,
+    badge: "Most popular",
+    items: [
+      "Everything in Solo",
+      "Private draft preview links",
+      "Stable and beta channels",
+      "Email support",
+    ],
+  },
+  {
+    name: "Studio",
+    tab: "Studio",
+    for: "For organizations maintaining multiple brands and kits.",
+    art: "lanes",
+    amount: ["$48", "$39"],
+    unit: ["per seat / month", "per seat / month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly · save 19%"],
+    cta: "Choose Studio",
+    act: "Choose",
+    items: [
+      "Everything in Team",
+      "Unlimited workspaces",
+      "Release approval checks",
+      "Priority support",
+    ],
+  },
+];
+
+const fence = "---";
+const astroCode = `${fence}
+import type { ChangeRelease } from "@hmziq/brand-core/changelog";
+import { ProductWindow, ReleaseNotes } from "@hmziq/brand-astro";
+
+const release: ChangeRelease = {
+  v: "2.4.0",
+  date: "2026-12-06",
+  groups: [
+    ["Added", ["Typed release records with grouped change tags."]],
+    ["Changed", ["Unified billing toggles across pricing cards."]],
+  ],
+};
+${fence}
+
+<ProductWindow title="Release preview" preset="chalk-dunes" panel>
+  <ReleaseNotes {release} variant="grouped" />
+</ProductWindow>`;
+
+const svelteCode = `<script lang="ts">
+  import type { ChangeRelease } from "@hmziq/brand-core/changelog";
+  import { ProductWindow, ReleaseNotes } from "@hmziq/brand-svelte";
+
+  const release: ChangeRelease = {
+    v: "2.4.0",
+    date: "2026-12-06",
+    groups: [
+      ["Added", ["Typed release records with grouped change tags."]],
+      ["Changed", ["Unified billing toggles across pricing cards."]],
+    ],
+  };
+</script>
+
+<ProductWindow title="Release preview" preset="chalk-dunes" panel>
+  <ReleaseNotes {release} variant="grouped" />
+</ProductWindow>`;
+
+const snippets: CodeFile[] = [
+  { label: "notes.astro", lang: "html", code: astroCode },
+  { label: "notes.svelte", lang: "svelte", code: svelteCode },
+  { label: "terminal", lang: "bash", code: "bun add @hmziq/brand-astro\nbun run dev" },
+];
+
+const faq: PricingFaqData = {
+  title: "Questions about 2.4.",
+  lede: "Answers to common upgrade, billing, and integration questions.",
+  items: [
+    {
+      q: "Do I need to rewrite existing release pages?",
+      a: "No. Existing ReleaseNotes props and tokens remain unchanged. You can adopt grouped variants and draft previews page by page.",
+    },
+    {
+      q: "Can I use the components in both Astro and Svelte?",
+      a: "Yes. Both @hmziq/brand-astro and @hmziq/brand-svelte expose the same props, CSS variables, and layout structure.",
+    },
+    {
+      q: "How does the monthly and yearly pricing toggle work?",
+      a: "The Segmented control updates the active billing mode in place across all PricingCard entries without reloading the page.",
+    },
+    {
+      q: "Are the pricing tiers on this page live?",
+      a: "The plans and rates shown here are illustrative examples for the product update showcase.",
+    },
+  ],
+};
+---
+
+<Site
+  title="Update 2.4 notes — brand by hmziq"
+  description="Product update 2.4 showcase featuring a release preview hero, feature comparison grid, interactive pricing, code examples, and FAQ."
+>
+  <article class="flex flex-col gap-24 pb-24 md:gap-32 md:pb-32">
+    <section class="pt-12 md:pt-16">
+      <Hero
+        title="Ship release notes without the sprawl."
+        accent="without the sprawl."
+        lede="Update 2.4 brings typed changelog records, instant draft previews, and unified pricing controls in one composable kit."
+      >
+        <Fragment slot="note">
+          <HeroNote>Version 2.4</HeroNote>
+          <HeroNote>6 December 2026</HeroNote>
+          <HeroNote>Zero breaking changes</HeroNote>
+        </Fragment>
+        <Fragment slot="actions">
+          <ButtonLink href="#comparison" size="lg">
+            Compare features
+            <ArrowRight data-icon="inline-end" />
+          </ButtonLink>
+          <ButtonLink href="#pricing" size="lg" variant="outline">View pricing</ButtonLink>
+        </Fragment>
+        <ProductWindow slot="aside" title="Release preview" preset="chalk-dunes" panel>
+          <p class="text-xl font-medium">Version {release.v}</p>
+          <ReleaseNotes {release} variant="grouped" />
+        </ProductWindow>
+      </Hero>
+    </section>
+
+    <Section
+      id="comparison"
+      kicker="Comparison"
+      title="What changed in 2.4."
+      accent="in 2.4."
+      lede="Six workflows moved from manual wiring to built-in blocks."
+      class="scroll-mt-24"
+      rule
+    >
+      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {
+          comparisons.map((item) => (
+            <OutlineCard class="h-full gap-6">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium tabular-nums text-primary">{item.code}</span>
+                <h3 class="text-lg font-medium">{item.feature}</h3>
+              </div>
+              <dl class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1 border-t pt-3">
+                  <dt class="text-xs font-medium text-muted-foreground">Before</dt>
+                  <dd class="text-sm text-muted-foreground">{item.before}</dd>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <dt class="text-xs font-medium text-primary">In 2.4</dt>
+                  <dd class="text-sm text-foreground">{item.after}</dd>
+                </div>
+              </dl>
+              <p class="mt-auto text-sm text-muted-foreground">{item.summary}</p>
+            </OutlineCard>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section
+      id="pricing"
+      data-pricing-root
+      data-mode={mode}
+      kicker="Pricing"
+      title="Simple plans, clear limits."
+      accent="clear limits."
+      lede="Every plan includes the 2.4 release components. Pick the workspace size that fits your team."
+      class="scroll-mt-24"
+      rule
+    >
+      <Fragment slot="aside">
+        <div class="flex flex-col gap-2">
+          <span class="text-sm font-medium text-muted-foreground">Billing</span>
+          <Segmented label="Billing" class="bg-background" value={String(mode)} options={billing} data-pricing-mode />
+        </div>
+      </Fragment>
+      <div class="flex flex-col gap-6">
+        <div class="grid gap-6 lg:grid-cols-3">
+          {tiers.map((tier) => <PricingCard tier={tier} mode={mode} href="#code" />)}
+        </div>
+        <p class="text-sm text-muted-foreground">Prices in USD. Plans and seat limits shown above are illustrative.</p>
+      </div>
+    </Section>
+
+    <Section
+      id="code"
+      kicker="Example"
+      title="Drop it into a page."
+      accent="into a page."
+      lede="Define a typed release once and render it in Astro or Svelte with matching props."
+      class="scroll-mt-24"
+      band="gray"
+    >
+      <CodeBlock files={snippets} />
+    </Section>
+
+    <Section id="faq" class="scroll-mt-24">
+      <FaqSection {faq} />
+    </Section>
+  </article>
+</Site>

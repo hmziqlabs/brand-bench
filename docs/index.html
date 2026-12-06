@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nine agents, one brand kit — hmziqlabs</title>
+  <link rel="icon" href="./favicon.svg" />
+  <style>
+    :root { color-scheme: dark; --bg:#0a0a0a; --fg:#fafafa; --muted:#a1a1aa; --line:rgba(255,255,255,.12); --accent:#f97316; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; line-height:1.5; }
+    main { max-width: 1280px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500; letter-spacing: -0.03em; margin: 0 0 12px; }
+    h1 span { color: var(--accent); }
+    p.lede { color: var(--muted); max-width: 46rem; margin: 0 0 36px; font-size: 1.05rem; }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+    .card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #111; }
+    .card:hover { border-color: var(--accent); }
+    .card img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+    .meta { padding: 14px 16px; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .tag { font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent); }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--fg); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Nine agents, <span>one brand kit</span>.</h1>
+    <p class="lede">Every model received the exact same prompt to build a product update page (hero, feature comparison, pricing, code example, FAQ) inside the hmziq brand kit after adding one line to AGENTS.md pointing at the component barrel. Click any card to open the live page.</p>
+    <div class="grid">
+  <a class="card" href="./update-highlights/">
+    <img src="./screenshots/deepseek-hero.webp" alt="DeepSeek V4.1 Flash desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>DeepSeek V4.1 Flash</strong><span class="tag">OpenCode Go · max</span></div>
+      <div class="sub">11 kit imports · 265 lines · 11m44s · est. $0.10</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-release/">
+    <img src="./screenshots/fable-hero.webp" alt="Claude Fable 5.2 desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>Claude Fable 5.2</strong><span class="tag">Claude Code · xhigh</span></div>
+      <div class="sub">15 kit imports · 184 lines · 12m51s · est. $1.87</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-launch/">
+    <img src="./screenshots/astra-hero.webp" alt="Codex Astra 6.2 desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>Codex Astra 6.2</strong><span class="tag">Codex CLI · xhigh</span></div>
+      <div class="sub">8 kit imports · 116 lines · 4m17s · est. $0.59</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-brief/">
+    <img src="./screenshots/sol-hero.webp" alt="Codex Sol 6.2 desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>Codex Sol 6.2</strong><span class="tag">Codex CLI · high</span></div>
+      <div class="sub">10 kit imports · 129 lines · 5m43s · est. $0.80</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-notes/">
+    <img src="./screenshots/flash-hero.webp" alt="Native Flash desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>Native Flash</strong><span class="tag">Antigravity · default</span></div>
+      <div class="sub">12 kit imports · 327 lines · 2m30s · est. n/a</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-whats-new/">
+    <img src="./screenshots/opus-hero.webp" alt="Claude Opus 5.5 desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>Claude Opus 5.5</strong><span class="tag">Claude Code · medium</span></div>
+      <div class="sub">11 kit imports · 176 lines · 1m59s · est. $0.21</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-overview/">
+    <img src="./screenshots/sonnet-hero.webp" alt="Claude Sonnet 5.5 desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>Claude Sonnet 5.5</strong><span class="tag">Claude Code · medium</span></div>
+      <div class="sub">8 kit imports · 152 lines · 5m09s · est. $0.20</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-summary/">
+    <img src="./screenshots/hy4-hero.webp" alt="Hy4 Flash desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>Hy4 Flash</strong><span class="tag">OpenCode Go · high</span></div>
+      <div class="sub">13 kit imports · 176 lines · 6m27s · est. $0.02</div>
+    </div>
+  </a>
+
+  <a class="card" href="./update-showcase/">
+    <img src="./screenshots/savant-hero.webp" alt="SubQ Savant 1.4 desktop hero" loading="lazy" />
+    <div class="meta">
+      <div class="row"><strong>SubQ Savant 1.4</strong><span class="tag">Pi · high</span></div>
+      <div class="sub">11 kit imports · 215 lines · 5m31s · est. $0.05</div>
+    </div>
+  </a></div>
+    <footer>
+      <a href="https://github.com/hmziqlabs/brand-bench">Source on GitHub</a>
+      <a href="https://blog.hmziq.rs">Blog</a>
+    </footer>
+  </main>
+</body>
+</html>

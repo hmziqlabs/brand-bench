@@ -1,0 +1,264 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import type { CodeFile } from "#brand/components/code-tokenize.ts";
+import type { PricingFaqData, PricingTier } from "@hmziq/brand-core/data";
+import BigNumbers from "#brand/blocks/site/big-numbers.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import Hero from "#brand/blocks/site/hero.astro";
+import HeroNote from "#brand/blocks/site/hero-note.astro";
+import OutlineCard from "#brand/blocks/site/outline-card.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import Section from "#brand/blocks/site/section.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import Segmented from "#brand/components/segmented.astro";
+import Site from "../layouts/Site.astro";
+
+const mode = 0;
+const billing = [
+  { value: "0", label: "Monthly" },
+  { value: "1", label: "Yearly" },
+];
+
+const numbers = [
+  ["13", "type styles, from 23"],
+  ["5", "corner roles, from 9"],
+  ["2", "frameworks, one API"],
+  ["0", "breaking changes"],
+] as const;
+
+const changes = [
+  {
+    n: "01",
+    name: "Tokens",
+    before: "23 type sizes, 9 radii",
+    now: "13 type styles, 5 corner roles",
+    body: "The scale now holds only what the pages use. The rest became one-off styles.",
+  },
+  {
+    n: "02",
+    name: "Sections",
+    before: "Copied from the last site",
+    now: "Imported from the kit",
+    body: "Heroes, pricing, FAQs, docs and release pages now ship as sections you can compose.",
+  },
+  {
+    n: "03",
+    name: "Frameworks",
+    before: "Astro only",
+    now: "Astro and Svelte",
+    body: "One token tree, two kits. The props match, so a page moves without a rewrite.",
+  },
+  {
+    n: "04",
+    name: "Themes",
+    before: "One stylesheet per site",
+    now: "One toggle",
+    body: "Dark and light come from the same variables. No second palette to keep in sync.",
+  },
+  {
+    n: "05",
+    name: "Motion",
+    before: "Animation always on",
+    now: "A still state for everything",
+    body: "Every moving piece respects reduced motion. Nothing depends on the animation to be read.",
+  },
+  {
+    n: "06",
+    name: "Docs",
+    before: "Storybook only",
+    now: "A page per piece",
+    body: "Every component has a page with its props, states and a live example. Storybook stays for the rest.",
+  },
+];
+
+const tiers: PricingTier[] = [
+  {
+    name: "Solo",
+    tab: "Solo",
+    for: "For one site and one person.",
+    art: "window",
+    amount: ["$0", "$0"],
+    unit: ["free", "free"],
+    short: ["free", "free"],
+    note: ["forever", "forever"],
+    cta: "Start free",
+    act: "Start",
+    items: ["One site", "Every component", "The whole token set"],
+  },
+  {
+    name: "Studio",
+    tab: "Studio",
+    for: "For a small team shipping more than one site.",
+    art: "surfaces",
+    amount: ["$12", "$10"],
+    unit: ["per seat / month", "per seat / month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly · save $24"],
+    cta: "Get Studio",
+    act: "Choose",
+    pick: true,
+    badge: "Most picked",
+    items: ["Unlimited sites", "Every component", "Shared tokens", "Email support"],
+  },
+  {
+    name: "Agency",
+    tab: "Agency",
+    for: "For many brands under one roof.",
+    art: "lanes",
+    amount: ["$40", "$32"],
+    unit: ["per seat / month", "per seat / month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly · save $96"],
+    cta: "Get Agency",
+    act: "Choose",
+    items: ["Everything in Studio", "Client workspaces", "Audit log", "Priority support"],
+  },
+];
+
+const fence = "---";
+const astroPage = `${fence}
+import FaqSection from "@hmziq/brand-astro/blocks/site/faq-section.astro";
+import Hero from "@hmziq/brand-astro/blocks/site/hero.astro";
+import Section from "@hmziq/brand-astro/blocks/site/section.astro";
+
+const faq = {
+  title: "Questions",
+  items: [
+    { q: "Do existing pages need to change?", a: "No." },
+  ],
+};
+${fence}
+
+<Hero
+  title="Fewer parts. The same look."
+  accent="The same look."
+  lede="One kit, two frameworks, one token tree."
+/>
+
+<Section title="What changed" lede="Six changes, one import.">
+  <p>The token set is smaller, and both frameworks share one API.</p>
+</Section>
+
+<FaqSection {faq} />
+`;
+
+const sveltePage = `<script lang="ts">
+  import { FaqSection, Hero, Section } from "@hmziq/brand-svelte";
+
+  const faq = {
+    title: "Questions",
+    items: [
+      { q: "Do existing pages need to change?", a: "No." },
+    ],
+  };
+</script>
+
+<Hero
+  title="Fewer parts. The same look."
+  accent="The same look."
+  lede="One kit, two frameworks, one token tree."
+/>
+
+<Section title="What changed" lede="Six changes, one import.">
+  <p>The token set is smaller, and both frameworks share one API.</p>
+</Section>
+
+<FaqSection {faq} />
+`;
+
+const snippets: CodeFile[] = [
+  { label: "page.astro", lang: "html", code: astroPage },
+  { label: "page.svelte", lang: "svelte", code: sveltePage },
+];
+
+const faq: PricingFaqData = {
+  title: "Questions about 0.6.",
+  lede: "The short version.",
+  items: [
+    { q: "Do existing pages need to change?", a: "No. Component names and props stay the same. The token set lost sizes nothing used." },
+    { q: "Is the kit still Astro-only?", a: "No. The Svelte kit has the same sections and props, and both kits read the same token file." },
+    { q: "What happened to the old sizes?", a: "They became one-off styles where a page really needs them. The scale holds the 13 styles the sites use." },
+    { q: "Does the update change my theme?", a: "No. Your overrides still win. Dark and light now come from one set of variables instead of two." },
+    { q: "What does pricing cover?", a: "Seats and support. The components are the same on every plan. The plans on this page are illustrative." },
+    { q: "Where do I report a bug?", a: "Open an issue in the repository with the page and the steps to reproduce it." },
+  ],
+};
+---
+
+<Site title="Update highlights: fewer parts, the same look" description="Update 0.6 of the brand kit: smaller tokens, new sections, one theme, reduced motion, and the same components in Astro and Svelte.">
+  <article class="flex flex-col gap-24 pb-24 md:gap-32 md:pb-32">
+    <section class="pt-12 md:pt-16">
+      <Hero title="Fewer parts. The same look." accent="The same look." lede="Update 0.6 of the brand kit cuts the token set, adds the sections I kept rebuilding, and ships the same components for Astro and Svelte. No page needs to change.">
+        <Fragment slot="note">
+          <HeroNote>Version 0.6</HeroNote>
+          <HeroNote>6 December 2026</HeroNote>
+          <HeroNote>No breaking changes</HeroNote>
+        </Fragment>
+        <Fragment slot="actions">
+          <ButtonLink href="#changes" size="lg">See what changed<ArrowRight data-icon="inline-end" /></ButtonLink>
+          <ButtonLink href="#pricing" size="lg" variant="outline">See pricing</ButtonLink>
+        </Fragment>
+      </Hero>
+    </section>
+
+    <Section id="changes" kicker="What changed" title="Six changes, no rewrites." accent="no rewrites." lede="Each one replaces something I kept doing by hand. Existing pages keep working." class="scroll-mt-24">
+      <BigNumbers items={numbers} />
+      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {
+          changes.map((change) => (
+            <OutlineCard class="h-full gap-6">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium tabular-nums text-primary">{change.n}</span>
+                <h3 class="text-lg font-medium">{change.name}</h3>
+              </div>
+              <dl class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1 border-t pt-3">
+                  <dt class="text-xs font-medium text-muted-foreground">Before</dt>
+                  <dd class="text-sm text-muted-foreground line-through decoration-foreground/30">{change.before}</dd>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <dt class="text-xs font-medium text-primary">Now</dt>
+                  <dd class="text-sm text-foreground">{change.now}</dd>
+                </div>
+              </dl>
+              <p class="mt-auto text-sm text-muted-foreground">{change.body}</p>
+            </OutlineCard>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section
+      id="pricing"
+      data-pricing-root
+      data-mode={mode}
+      kicker="Pricing"
+      title="The update is included."
+      accent="included."
+      lede="Every plan gets the same components and tokens. You pay for seats and support, not for the update."
+      class="scroll-mt-24"
+    >
+      <Fragment slot="aside">
+        <div class="flex flex-col gap-2">
+          <span class="text-sm font-medium text-muted-foreground">Billing</span>
+          <Segmented label="Billing" class="bg-background" value={String(mode)} options={billing} data-pricing-mode />
+        </div>
+      </Fragment>
+      <div class="flex flex-col gap-6">
+        <div class="grid gap-6 lg:grid-cols-3">
+          {tiers.map((tier) => <PricingCard tier={tier} mode={mode} href="/recipe/" />)}
+        </div>
+        <p class="text-sm text-muted-foreground">Prices in USD. One seat is one person. Plans and limits are illustrative.</p>
+      </div>
+    </Section>
+
+    <Section id="code" kicker="The code" title="One page. Two frameworks." accent="Two frameworks." lede="The same components, props and tokens. Pick the kit you already have." class="scroll-mt-24">
+      <CodeBlock files={snippets} />
+    </Section>
+
+    <Section id="faq" class="scroll-mt-24">
+      <FaqSection faq={faq} />
+    </Section>
+  </article>
+</Site>

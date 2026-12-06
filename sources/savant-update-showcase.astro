@@ -1,0 +1,214 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import type { CodeFile } from "#brand/components/code-tokenize.ts";
+import type { PricingCompareData, PricingFaqData, PricingTier } from "@hmziq/brand-core/data";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import Container from "#brand/blocks/site/container.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import Hero from "#brand/blocks/site/hero.astro";
+import HeroNote from "#brand/blocks/site/hero-note.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import PricingCompare from "#brand/blocks/site/pricing-compare.astro";
+import Section from "#brand/blocks/site/section.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import Segmented from "#brand/components/segmented.astro";
+import Site from "../layouts/Site.astro";
+
+const mode = 0;
+const billing = [
+  { value: "0", label: "Monthly" },
+  { value: "1", label: "Yearly" },
+];
+
+const tiers: PricingTier[] = [
+  {
+    name: "Reader",
+    tab: "Reader",
+    for: "For one product with a single public feed.",
+    art: "window",
+    amount: ["$0"],
+    unit: ["free"],
+    short: ["free"],
+    note: ["forever"],
+    cta: "Start free",
+    act: "Start",
+    items: ["One public feed", "Draft previews", "RSS and email digests"],
+  },
+  {
+    name: "Desk",
+    tab: "Desk",
+    for: "For a team that reviews releases together.",
+    art: "surfaces",
+    amount: ["$16", "$13"],
+    unit: ["per seat / month", "per seat / month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly"],
+    cta: "Try Desk",
+    act: "Try",
+    pick: true,
+    badge: "Most picked",
+    items: ["Everything in Reader", "Review queue and sign-off", "Scheduled publishing", "Email support"],
+  },
+  {
+    name: "Studio",
+    tab: "Studio",
+    for: "For many products under one desk.",
+    art: "lanes",
+    amount: ["$42", "$34"],
+    unit: ["per seat / month", "per seat / month"],
+    short: ["monthly", "yearly"],
+    note: ["billed monthly", "billed yearly"],
+    cta: "Talk to us",
+    act: "Talk",
+    items: ["Everything in Desk", "Separate product desks", "Audit log", "Priority support"],
+  },
+];
+
+const compare: PricingCompareData = {
+  title: "What each plan includes.",
+  accent: "each plan",
+  lede: "Rows added in 3.0 come first in each group.",
+  corner: "Feature",
+  groups: [
+    {
+      name: "New in 3.0",
+      rows: [
+        ["Review queue", false, true, true],
+        ["Scheduled publishing", false, true, true],
+        ["Separate product desks", false, false, true],
+      ],
+    },
+    {
+      name: "Publish",
+      rows: [
+        ["Public feeds", "1", "Unlimited", "Unlimited"],
+        ["Draft previews", true, true, true],
+        ["Stable and beta channels", false, true, true],
+      ],
+    },
+    {
+      name: "Reach",
+      rows: [
+        ["RSS feed", true, true, true],
+        ["Email digests", true, true, true],
+        ["Custom digest domain", false, false, true],
+      ],
+    },
+    {
+      name: "Support",
+      rows: [
+        ["Community forum", true, true, true],
+        ["Email support", false, true, true],
+        ["Priority support", false, false, true],
+      ],
+    },
+  ],
+  foot: "Example plans for this showcase page.",
+};
+
+const fence = "---";
+
+const snippets: CodeFile[] = [
+  {
+    label: "release.astro",
+    lang: "typescript",
+    code: `${fence}
+import ReleaseNotes from "@hmziq/brand-astro/blocks/content/release-notes.astro";
+import type { ChangeRelease } from "@hmziq/brand-core/changelog";
+
+const release: ChangeRelease = {
+  v: "3.0.0",
+  date: "2026-12-06",
+  groups: [
+    ["Added", ["Review queue with sign-off.", "Scheduled publishing."]],
+    ["Changed", ["Digest emails group notes by product."]],
+  ],
+};
+${fence}
+
+<ReleaseNotes {release} variant="grouped" />`,
+  },
+  {
+    label: "terminal",
+    lang: "bash",
+    code: `bun add @hmziq/brand-astro@latest
+bun run dev`,
+  },
+];
+
+const faq: PricingFaqData = {
+  title: "Questions about 3.0.",
+  lede: "The short answers.",
+  items: [
+    { q: "Do existing links still work?", a: "Yes. Every published URL stays the same, and older releases stay in the stable feed." },
+    { q: "What is the review queue?", a: "A draft waits for one approval before it can publish. On Reader the publisher can still publish alone." },
+    { q: "Can I schedule a release?", a: "Yes, on Desk and Studio. Pick a date and time, and the release publishes itself to the channel you choose." },
+    { q: "Are the prices real?", a: "No. The plans, prices and limits on this page are examples for the showcase." },
+  ],
+};
+---
+
+<Site title="Release Desk 3.0 | Update showcase" description="Release Desk 3.0 adds a review queue, scheduled publishing and per-product digests. Compare plans, pricing, a code example and common questions.">
+  <article class="flex flex-col gap-24 pb-24 md:gap-32 md:pb-32">
+    <section class="pt-12 md:pt-16">
+      <Hero title="Release Desk 3.0." accent="3.0" lede="A review queue, scheduled publishing and digests grouped by product. The update lands on every plan, with no breaking changes.">
+        <Fragment slot="note">
+          <HeroNote>Version 3.0</HeroNote>
+          <HeroNote>6 December 2026</HeroNote>
+          <HeroNote>No breaking changes</HeroNote>
+        </Fragment>
+        <Fragment slot="actions">
+          <ButtonLink href="#compare" size="lg">Compare plans<ArrowRight data-icon="inline-end" /></ButtonLink>
+          <ButtonLink href="#pricing" size="lg" variant="outline">See pricing</ButtonLink>
+        </Fragment>
+      </Hero>
+    </section>
+
+    <section id="compare" class="scroll-mt-24">
+      <Container size="wide">
+        <PricingCompare tiers={tiers} compare={compare} href="#pricing" />
+      </Container>
+    </section>
+
+    <Section
+      id="pricing"
+      data-pricing-root
+      data-mode={mode}
+      kicker="Pricing"
+      title="The update ships on every plan."
+      accent="every plan."
+      lede="You pay for seats and support, not for the update. The plans below are examples."
+      class="scroll-mt-24"
+      rule
+    >
+      <Fragment slot="aside">
+        <div class="flex flex-col gap-2">
+          <span class="text-sm font-medium text-muted-foreground">Billing</span>
+          <Segmented label="Billing" class="bg-background" value={String(mode)} options={billing} data-pricing-mode />
+        </div>
+      </Fragment>
+      <div class="flex flex-col gap-6">
+        <div class="grid gap-6 lg:grid-cols-3">
+          {tiers.map((tier) => <PricingCard tier={tier} mode={mode} href="#code" />)}
+        </div>
+        <p class="text-sm text-muted-foreground">Prices in USD. One seat is one person. Plans and limits are illustrative.</p>
+      </div>
+    </Section>
+
+    <Section
+      id="code"
+      kicker="Example"
+      title="Render the notes in a page."
+      accent="in a page."
+      lede="Define the release once and pass it to the component that renders it."
+      class="scroll-mt-24"
+      band="gray"
+    >
+      <CodeBlock files={snippets} />
+    </Section>
+
+    <Section id="faq" class="scroll-mt-24">
+      <FaqSection {faq} />
+    </Section>
+  </article>
+</Site>
